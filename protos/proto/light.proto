@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package light;
+
+service SmartLight {
+  rpc SetLightStatus (LightRequest) returns (LightState);
+
+  rpc GetLightStatus (GetLightStatusRequest) returns (LightState);
+}
+
+message LightState {
+  bool is_on = 1;
+  int32 brightness = 2; // 10-100
+  int32 color_r = 3;    // 0-255
+  int32 color_g = 4;    // 0-255
+  int32 color_b = 5;    // 0-255
+}
+
+message LightRequest {
+  LightState state = 1;
+}
+
+message GetLightStatusRequest {}
